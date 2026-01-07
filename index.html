@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Madden 26 (Fan UI) — Website Mockup</title>
+  <meta name="description" content="A modern Madden 26-style landing page mockup built with HTML/CSS/JS." />
+  <style>
+    :root{
+      --bg:#07080b;
+      --panel:#0c0f16;
+      --panel2:#0a0c12;
+      --text:#e9ecf6;
+      --muted:#a7afc7;
+      --line:rgba(255,255,255,.10);
+      --glow:rgba(255,255,255,.08);
+      --accent:#22ff90;  /* neon green */
+      --accent2:#2aa3ff; /* electric blue */
+      --danger:#ff3b62;
+      --radius:20px;
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --shadow2: 0 10px 30px rgba(0,0,0,.35);
+      --max: 1200px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(1000px 600px at 12% 10%, rgba(34,255,144,.10), transparent 60%),
+        radial-gradient(1000px 700px at 90% 12%, rgba(42,163,255,.10), transparent 55%),
+        radial-gradient(800px 600px at 50% 80%, rgba(255,59,98,.07), transparent 55%),
+        var(--bg);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+
+    a{color:inherit; text-decoration:none}
+    .container{max-width:var(--max); margin:0 auto; padding:0 18px}
+
+    /* Top bar */
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(to bottom, rgba(7,8,11,.85), rgba(7,8,11,.55));
+      border-bottom: 1px solid var(--line);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px;
+      height:72px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      min-width: 220px;
+    }
+    .logo{
+      width:44px; height:44px; border-radius:14px;
+      background:
+        linear-gradient(135deg, rgba(34,255,144,.9), rgba(42,163,255,.85));
+      box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 12px 30px rgba(34,255,144,.10);
+      position:relative;
+      overflow:hidden;
+    }
+    .logo:after{
+      content:"";
+      position:absolute; inset:-40%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.35), transparent 45%);
+      transform: rotate(18deg);
+    }
+    .brand h1{
+      margin:0; font-size:14px; letter-spacing:.16em; text-transform:uppercase;
+      color:var(--muted);
+    }
+    .brand strong{
+      display:block;
+      letter-spacing:.06em;
+      font-size:18px;
+      color:var(--text);
+      margin-top:2px;
+    }
+
+    .navlinks{
+      display:flex; align-items:center; gap:16px;
+    }
+    .navlinks a{
+      padding:10px 10px;
+      color:var(--muted);
+      font-weight:600;
+      border-radius:12px;
+      transition: .2s ease;
+    }
+    .navlinks a:hover{background:rgba(255,255,255,.06); color:var(--text)}
+    .actions{
+      display:flex; align-items:center; gap:10px;
+      min-width: 220px; justify-content:flex-end;
+    }
+
+    .pill{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 12px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-weight:700;
+      letter-spacing:.02em;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+    }
+    .dot{
+      width:8px; height:8px; border-radius:50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(34,255,144,.12);
+    }
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding:12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      font-weight:800;
+      letter-spacing:.02em;
+      cursor:pointer;
+      transition:.2s ease;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.08)}
+    .btn.primary{
+      border-color: rgba(34,255,144,.30);
+      background:
+        linear-gradient(135deg, rgba(34,255,144,.16), rgba(42,163,255,.10));
+      box-shadow: 0 0 0 1px rgba(34,255,144,.10), 0 16px 40px rgba(34,255,144,.10);
+    }
+    .btn.primary:hover{
+      border-color: rgba(34,255,144,.45);
+      box-shadow: 0 0 0 1px rgba(34,255,144,.16), 0 18px 50px rgba(34,255,144,.14);
+    }
+
+    .hamburger{display:none}
+    .hamburger button{
+      width:44px;height:44px;border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      cursor:pointer;
+    }
+
+    /* Hero */
+    .hero{
+      padding: 34px 0 0;
+    }
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .card{
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow2);
+      overflow:hidden;
+      position:relative;
+    }
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:-1px;
+      background: radial-gradient(900px 420px at 20% 0%, rgba(34,255,144,.10), transparent 58%);
+      pointer-events:none;
+    }
+    .heroLeft{
+      padding: 26px 22px 22px;
+      min-height: 420px;
+    }
+
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.22);
+      color: var(--muted);
+      font-weight:800;
+      letter-spacing:.10em;
+      text-transform:uppercase;
+      font-size:12px;
+    }
+    .kicker .bar{
+      width:10px; height:10px; border-radius: 3px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+    }
+
+    .title{
+      margin: 16px 0 8px;
+      font-size: clamp(38px, 4.6vw, 64px);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+    }
+    .subtitle{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+      max-width: 62ch;
+    }
+    .heroBadges{
+      display:flex; flex-wrap:wrap; gap:10px;
+      margin-bottom: 18px;
+    }
+    .badge{
+      padding:10px 12px;
+      border-radius: 999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      font-weight:800;
+      font-size: 13px;
+    }
+    .badge span{
+      color: var(--muted);
+      font-weight:700;
+      margin-left:6px;
+    }
+
+    .heroCTA{
+      display:flex; flex-wrap:wrap; gap:10px;
+      align-items:center;
+      margin-top: 16px;
+    }
+    .fineprint{
+      margin-top:12px;
+      color: rgba(167,175,199,.8);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .heroRight{
+      padding: 14px;
+      display:flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .video{
+      position:relative;
+      border-radius: 18px;
+      border:1px solid var(--line);
+      background: linear-gradient(135deg, rgba(42,163,255,.10), rgba(34,255,144,.08));
+      overflow:hidden;
+      min-height: 220px;
+    }
+    .video .frame{
+      position:absolute; inset:0;
+      display:grid;
+      place-items:center;
+      background:
+        radial-gradient(400px 240px at 20% 20%, rgba(255,255,255,.12), transparent 55%),
+        radial-gradient(520px 280px at 75% 55%, rgba(34,255,144,.10), transparent 55%),
+        rgba(0,0,0,.25);
+    }
+    .play{
+      width:68px; height:68px;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.35);
+      display:grid; place-items:center;
+      box-shadow: 0 20px 50px rgba(0,0,0,.45);
+      cursor:pointer;
+      transition: .2s ease;
+    }
+    .play:hover{transform: translateY(-1px); background: rgba(0,0,0,.42)}
+    .triangle{
+      width:0;height:0;
+      border-left: 18px solid var(--text);
+      border-top: 12px solid transparent;
+      border-bottom: 12px solid transparent;
+      margin-left:4px;
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,.35));
+    }
+    .videoMeta{
+      position:absolute;
+      left:14px; right:14px; bottom:12px;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      color: var(--muted);
+      font-weight:700;
+      font-size: 13px;
+    }
+    .videoMeta strong{color: var(--text)}
+
+    .stats{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .stat{
+      padding: 14px;
+      border-radius: 18px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+    }
+    .stat .big{
+      font-size: 18px;
+      font-weight:900;
+      letter-spacing:.02em;
+    }
+    .stat .small{
+      margin-top:6px;
+      color: var(--muted);
+      font-weight:700;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    /* Sections */
+    section{padding: 18px 0 0}
+    .sectionCard{
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      box-shadow: var(--shadow2);
+    }
+
+    .sectionHead{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:12px;
+      margin-bottom: 14px;
+    }
+    .sectionHead h2{
+      margin:0;
+      font-size: 20px;
+      letter-spacing: -0.01em;
+    }
+    .sectionHead p{
+      margin:0;
+      color:var(--muted);
+      font-weight:650;
+      font-size: 13px;
+    }
+
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .feature{
+      padding: 16px;
+      border-radius: 18px;
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+      position:relative;
+      overflow:hidden;
+    }
+    .feature:before{
+      content:"";
+      position:absolute; inset:-1px;
+      background:
+        radial-gradient(520px 220px at 20% 0%, rgba(34,255,144,.10), transparent 60%);
+      pointer-events:none;
+    }
+    .icon{
+      width:44px; height:44px; border-radius: 16px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      display:grid; place-items:center;
+      margin-bottom: 12px;
+    }
+    .feature h3{margin:0 0 8px; font-size: 16px}
+    .feature p{margin:0; color:var(--muted); line-height:1.6; font-weight:650; font-size: 13px}
+
+    /* Editions */
+    .editions{
+      display:grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap:12px;
+    }
+    .edition{
+      padding: 16px;
+      border-radius: 18px;
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+      position:relative;
+      overflow:hidden;
+    }
+    .edition.popular{
+      border-color: rgba(34,255,144,.35);
+      background: linear-gradient(135deg, rgba(34,255,144,.10), rgba(42,163,255,.06));
+      box-shadow: 0 0 0 1px rgba(34,255,144,.10), 0 16px 55px rgba(34,255,144,.08);
+    }
+    .tag{
+      display:inline-flex;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.25);
+      color: var(--muted);
+      font-weight:800;
+      font-size: 12px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+    .price{
+      margin: 12px 0 10px;
+      font-size: 28px;
+      font-weight: 950;
+      letter-spacing: -0.02em;
+    }
+    .bullets{
+      margin: 0;
+      padding: 0;
+      list-style:none;
+      display:grid;
+      gap: 10px;
+      color: var(--muted);
+      font-weight:650;
+      font-size: 13px;
+      line-height:1.5;
+    }
+    .bullets li{
+      display:flex; gap:10px; align-items:flex-start;
+    }
+    .check{
+      width:18px; height:18px; border-radius: 6px;
+      background: rgba(34,255,144,.12);
+      border:1px solid rgba(34,255,144,.22);
+      margin-top: 1px;
+      position:relative;
+      flex: 0 0 auto;
+    }
+    .check:after{
+      content:"";
+      position:absolute;
+      left:5px; top:3px;
+      width:6px; height:10px;
+      border-right:2px solid var(--accent);
+      border-bottom:2px solid var(--accent);
+      transform: rotate(40deg);
+    }
+    .edition .btn{width:100%; margin-top: 14px}
+
+    /* Gallery */
+    .gallery{
+      display:grid;
+      grid-template-columns: 1.4fr .6fr;
+      gap: 12px;
+    }
+    .shot{
+      border-radius: 18px;
+      border:1px solid var(--line);
+      background:
+        radial-gradient(700px 320px at 20% 10%, rgba(42,163,255,.12), transparent 60%),
+        radial-gradient(700px 320px at 60% 60%, rgba(34,255,144,.10), transparent 65%),
+        rgba(255,255,255,.04);
+      min-height: 260px;
+      position:relative;
+      overflow:hidden;
+    }
+    .shot:after{
+      content:"";
+      position:absolute; inset:-60%;
+      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,.10) 45%, transparent 60%);
+      transform: rotate(18deg);
+      opacity:.55;
+      animation: sweep 5.5s linear infinite;
+    }
+    @keyframes sweep{
+      0%{transform: translateX(-30%) rotate(18deg); opacity:.0}
+      10%{opacity:.55}
+      50%{opacity:.45}
+      100%{transform: translateX(30%) rotate(18deg); opacity:.0}
+    }
+    .thumbs{
+      display:grid; gap: 12px;
+    }
+    .thumb{
+      min-height: 120px;
+      border-radius: 18px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      position:relative;
+      overflow:hidden;
+    }
+    .thumb:before{
+      content:"";
+      position:absolute; inset:0;
+      background: radial-gradient(320px 160px at 30% 30%, rgba(255,255,255,.10), transparent 60%);
+      pointer-events:none;
+    }
+    .caption{
+      position:absolute;
+      left:14px; bottom:12px;
+      color: var(--text);
+      font-weight:900;
+      letter-spacing:.02em;
+      text-shadow: 0 8px 26px rgba(0,0,0,.55);
+    }
+    .caption small{
+      display:block;
+      margin-top:4px;
+      color: var(--muted);
+      font-weight:700;
+      letter-spacing:.04em;
+    }
+
+    /* Footer */
+    footer{
+      padding: 30px 0 40px;
+      color: var(--muted);
+    }
+    .footerGrid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 12px;
+      align-items:start;
+      margin-top: 18px;
+    }
+    .newsletter{
+      display:flex; gap:10px; flex-wrap:wrap;
+    }
+    input[type="email"]{
+      flex: 1 1 240px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,.25);
+      color: var(--text);
+      outline:none;
+      font-weight:700;
+    }
+    input[type="email"]::placeholder{color: rgba(167,175,199,.65)}
+    .tiny{
+      margin-top: 10px;
+      font-size: 12px;
+      line-height:1.5;
+    }
+
+    /* Modal */
+    .modalBackdrop{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.60);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding: 18px;
+      z-index: 100;
+    }
+    .modal{
+      width:min(900px, 100%);
+      border-radius: 22px;
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(12,15,22,.98), rgba(9,10,14,.98));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .modalTop{
+      padding: 14px 14px 10px;
+      display:flex; align-items:center; justify-content:space-between;
+      border-bottom:1px solid var(--line);
+    }
+    .modalTop strong{letter-spacing:.02em}
+    .close{
+      width:44px; height:44px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      cursor:pointer;
+    }
+    .modalBody{
+      padding: 14px;
+    }
+    .fakeEmbed{
+      border-radius: 18px;
+      border:1px solid var(--line);
+      background:
+        radial-gradient(500px 280px at 25% 20%, rgba(42,163,255,.14), transparent 60%),
+        radial-gradient(500px 280px at 70% 55%, rgba(34,255,144,.10), transparent 60%),
+        rgba(255,255,255,.03);
+      min-height: 420px;
+      display:grid;
+      place-items:center;
+      color: var(--muted);
+      font-weight:800;
+      text-align:center;
+      padding: 20px;
+    }
+
+    /* Mobile */
+    @media (max-width: 920px){
+      .heroGrid{grid-template-columns: 1fr; }
+      .actions{min-width:auto}
+      .brand{min-width:auto}
+      .grid3{grid-template-columns: 1fr}
+      .editions{grid-template-columns: 1fr}
+      .gallery{grid-template-columns: 1fr}
+      .thumbs{grid-template-columns: 1fr 1fr}
+      .hamburger{display:block}
+      .navlinks{display:none}
+      .navlinks.open{
+        display:flex;
+        position:absolute;
+        left:18px; right:18px;
+        top:72px;
+        padding: 12px;
+        border-radius: 18px;
+        border: 1px solid var(--line);
+        background: rgba(7,8,11,.92);
+        flex-direction:column;
+        gap:6px;
+      }
+      .navlinks.open a{padding:12px}
+      .nav{position:relative}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="#top">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <h1>Gridiron</h1>
+            <strong>Madden 26 UI</strong>
+          </div>
+        </a>
+
+        <nav class="navlinks" id="navlinks">
+          <a href="#features">Features</a>
+          <a href="#editions">Editions</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="actions">
+          <span class="pill" title="Status">
+            <span class="dot" aria-hidden="true"></span>
+            Season Hub
+          </span>
+          <button class="btn primary" onclick="scrollToId('editions')">Pre-order</button>
+          <div class="hamburger">
+            <button aria-label="Menu" id="menuBtn">☰</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="hero">
+    <div class="container">
+      <div class="heroGrid">
+        <div class="card heroLeft">
+          <div class="kicker"><span class="bar"></span> next-gen football • fan remake</div>
+          <h2 class="title">Madden 26<br/>Website Mockup</h2>
+          <p class="subtitle">
+            A clean, modern landing page inspired by a sports game aesthetic:
+            neon highlights, bold typography, edition cards, and a trailer modal.
+            Swap in your own images, real trailer embed, and copy.
+          </p>
+
+          <div class="heroBadges">
+            <div class="badge">Ultimate Team <span>style UI</span></div>
+            <div class="badge">Franchise <span>hub layout</span></div>
+            <div class="badge">Cross-play <span>callouts</span></div>
+            <div class="badge">60 FPS <span>feel</span></div>
+          </div>
+
+          <div class="heroCTA">
+            <button class="btn primary" id="watchBtn">Watch Trailer</button>
+            <button class="btn" onclick="scrollToId('features')">Explore Features</button>
+            <button class="btn" onclick="scrollToId('gallery')">See Screens</button>
+          </div>
+
+          <div class="fineprint">
+            This is a UI remake for web practice. Replace branding/artwork for public use.
+          </div>
+        </div>
+
+        <aside class="card heroRight">
+          <div class="video" role="button" tabindex="0" aria-label="Open trailer" id="videoCard">
+            <div class="frame">
+              <div class="play" aria-hidden="true"><div class="triangle"></div></div>
+            </div>
+            <div class="videoMeta">
+              <div><strong>Reveal Trailer</strong> • 1:38</div>
+              <div>HD</div>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <div class="big">New Hit Stick</div>
+              <div class="small">Arcade-clean animations with impact moments.</div>
+            </div>
+            <div class="stat">
+              <div class="big">Smarter AI</div>
+              <div class="small">Adaptive play-calling & tighter coverage logic.</div>
+            </div>
+            <div class="stat">
+              <div class="big">Live Seasons</div>
+              <div class="small">Weekly challenges & progression tracks.</div>
+            </div>
+            <div class="stat">
+              <div class="big">Team Builder</div>
+              <div class="small">Customize looks, stadium vibes, and branding.</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- FEATURES -->
+      <section id="features">
+        <div class="sectionCard">
+          <div class="sectionHead">
+            <h2>Features</h2>
+            <p>Swap these with real bullet points</p>
+          </div>
+
+          <div class="grid3">
+            <div class="feature">
+              <div class="icon">🏈</div>
+              <h3>Physics-style contact</h3>
+              <p>Snappier tackles, cleaner collisions, and more “wow” moments at the line.</p>
+            </div>
+            <div class="feature">
+              <div class="icon">🧠</div>
+              <h3>Defensive reads</h3>
+              <p>Better zone spacing and smarter matchups—less randomness, more strategy.</p>
+            </div>
+            <div class="feature">
+              <div class="icon">⚡</div>
+              <h3>Momentum swings</h3>
+              <p>Drive-based boosts with crowd energy, turnovers, and clutch plays.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDITIONS -->
+      <section id="editions">
+        <div class="sectionCard">
+          <div class="sectionHead">
+            <h2>Editions</h2>
+            <p>Example pricing + perks (replace)</p>
+          </div>
+
+          <div class="editions">
+            <div class="edition">
+              <span class="tag">Standard</span>
+              <div class="price">$69.99</div>
+              <ul class="bullets">
+                <li><span class="check"></span><span>Base game</span></li>
+                <li><span class="check"></span><span>Starter cosmetics pack</span></li>
+                <li><span class="check"></span><span>Launch challenges</span></li>
+              </ul>
+              <button class="btn" onclick="toast('Standard edition selected')">Choose Standard</button>
+            </div>
+
+            <div class="edition popular">
+              <span class="tag">Deluxe • Most Popular</span>
+              <div class="price">$99.99</div>
+              <ul class="bullets">
+                <li><span class="check"></span><span>Base game + season pass</span></li>
+                <li><span class="check"></span><span>3 day early access</span></li>
+                <li><span class="check"></span><span>Exclusive uniform set</span></li>
+                <li><span class="check"></span><span>Bonus player pack</span></li>
+              </ul>
+              <button class="btn primary" onclick="toast('Deluxe edition selected')">Choose Deluxe</button>
+            </div>
+
+            <div class="edition">
+              <span class="tag">Ultimate</span>
+              <div class="price">$129.99</div>
+              <ul class="bullets">
+                <li><span class="check"></span><span>All Deluxe perks</span></li>
+                <li><span class="check"></span><span>Premium cosmetics bundle</span></li>
+                <li><span class="check"></span><span>Extra season XP boosts</span></li>
+                <li><span class="check"></span><span>VIP live events access</span></li>
+              </ul>
+              <button class="btn" onclick="toast('Ultimate edition selected')">Choose Ultimate</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GALLERY -->
+      <section id="gallery">
+        <div class="sectionCard">
+          <div class="sectionHead">
+            <h2>Gallery</h2>
+            <p>Use real screenshots or promotional art</p>
+          </div>
+
+          <div class="gallery">
+            <div class="shot">
+              <div class="caption">
+                Next-Gen Stadium Lighting
+                <small>Replace this block with an image</small>
+              </div>
+            </div>
+            <div class="thumbs">
+              <div class="thumb">
+                <div class="caption">Franchise Hub<small>Menus + stats</small></div>
+              </div>
+              <div class="thumb">
+                <div class="caption">Ultimate Team<small>Cards + sets</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq">
+        <div class="sectionCard">
+          <div class="sectionHead">
+            <h2>FAQ</h2>
+            <p>Quick accordion</p>
+          </div>
+
+          <div class="grid3">
+            <div class="feature">
+              <h3>Can I embed a real YouTube trailer?</h3>
+              <p>Yes—replace the modal content with an iframe embed (and set allowfullscreen).</p>
+            </div>
+            <div class="feature">
+              <h3>How do I add images?</h3>
+              <p>Swap the “shot/thumb” div backgrounds with <code>background-image:url(...)</code> or use <code>&lt;img&gt;</code>.</p>
+            </div>
+            <div class="feature">
+              <h3>Can this be multi-page?</h3>
+              <p>Yep—split sections into separate HTML files and keep the shared CSS in <code>style.css</code>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="sectionCard">
+          <div class="sectionHead">
+            <h2>Stay in the loop</h2>
+            <p>Example newsletter form</p>
+          </div>
+
+          <div class="footerGrid">
+            <div>
+              <p style="margin:0; color:var(--muted); font-weight:650; line-height:1.6;">
+                Get patch notes, season drops, and event reminders. (This demo form just shows a toast.)
+              </p>
+
+              <div class="tiny">
+                Fan UI mockup. Not affiliated with EA or the NFL. Replace branding for public use.
+              </div>
+            </div>
+
+            <form class="newsletter" id="newsletterForm">
+              <input type="email" id="email" placeholder="email@example.com" required />
+              <button class="btn primary" type="submit">Subscribe</button>
+            </form>
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top:16px; opacity:.8;">
+          © <span id="year"></span> Gridiron UI — Built with HTML/CSS/JS
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Trailer Modal -->
+  <div class="modalBackdrop" id="backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Trailer">
+      <div class="modalTop">
+        <strong>Reveal Trailer (placeholder)</strong>
+        <button class="close" id="closeBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="modalBody">
+        <!-- Replace this block with a real iframe embed -->
+        <div class="fakeEmbed">
+          Drop in a YouTube iframe here.<br/><br/>
+          Example:<br/>
+          <code style="color:rgba(233,236,246,.9);">
+            &lt;iframe width="100%" height="420" src="..."&gt;&lt;/iframe&gt;
+          </code>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" style="
+    position:fixed; left:50%; bottom:22px; transform:translateX(-50%);
+    padding:12px 14px; border-radius:14px;
+    border:1px solid rgba(255,255,255,.14);
+    background: rgba(12,15,22,.92);
+    color: var(--text);
+    font-weight:800;
+    letter-spacing:.02em;
+    box-shadow: 0 16px 50px rgba(0,0,0,.55);
+    display:none;
+    z-index:200;
+  "></div>
+
+  <script>
+    // Smooth scroll helper
+    function scrollToId(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.scrollIntoView({behavior:"smooth", block:"start"});
+      closeMenu();
+    }
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const navlinks = document.getElementById('navlinks');
+    function closeMenu(){ navlinks.classList.remove('open'); }
+    menuBtn?.addEventListener('click', () => {
+      navlinks.classList.toggle('open');
+    });
+    navlinks?.querySelectorAll('a').forEach(a=>{
+      a.addEventListener('click', closeMenu);
+    });
+
+    // Modal (Trailer)
+    const backdrop = document.getElementById('backdrop');
+    const closeBtn = document.getElementById('closeBtn');
+    const watchBtn = document.getElementById('watchBtn');
+    const videoCard = document.getElementById('videoCard');
+
+    function openModal(){
+      backdrop.style.display = "flex";
+      backdrop.setAttribute("aria-hidden","false");
+      document.body.style.overflow = "hidden";
+    }
+    function closeModal(){
+      backdrop.style.display = "none";
+      backdrop.setAttribute("aria-hidden","true");
+      document.body.style.overflow = "";
+    }
+
+    watchBtn?.addEventListener('click', openModal);
+    videoCard?.addEventListener('click', openModal);
+    videoCard?.addEventListener('keydown', (e)=>{ if(e.key==="Enter") openModal(); });
+    closeBtn?.addEventListener('click', closeModal);
+    backdrop?.addEventListener('click', (e)=>{ if(e.target === backdrop) closeModal(); });
+    window.addEventListener('keydown', (e)=>{ if(e.key==="Escape") closeModal(); });
+
+    // Newsletter
+    const form = document.getElementById('newsletterForm');
+    form?.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      toast(email ? `Subscribed: ${email}` : "Subscribed!");
+      form.reset();
+    });
+
+    // Toast
+    let toastTimer = null;
+    function toast(msg){
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(()=> t.style.display = "none", 2200);
+    }
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
